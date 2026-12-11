@@ -35,6 +35,19 @@ then log out and back in (or `systemctl --user restart plasma-plasmashell`) so P
 
     python3 -m unittest
 
+## Releasing
+
+Releases are built by GitHub Actions ([release.yml](.github/workflows/release.yml)):
+
+1. Set `Version` in [package/metadata.json](package/metadata.json), e.g. `"1.1"`.
+2. Add a `## 1.1` section at the top of [CHANGELOG.md](CHANGELOG.md); it becomes the release notes.
+3. Commit, then tag and push:
+
+       git tag v1.1
+       git push origin main v1.1
+
+The workflow checks that the tag matches the version and has changelog notes, runs the tests, builds `mibulb-plasmoid.plasmoid` (`./build.sh`) and publishes the release with it attached.
+
 ## Credits and license
 
 [0BSD](LICENSE). Exception: `package/contents/code/miqr.py` (Mi account QR login, ported from [Xiaomi-cloud-tokens-extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor) by Piotr Machowski) stays under the MIT License, notice kept in the file.

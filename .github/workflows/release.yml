@@ -1,0 +1,32 @@
+# Push a tag v<Version> (KPlugin.Version in package/metadata.json) to test, build the .plasmoid and publish the release.
+# The release notes are that version's section of CHANGELOG.md.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Tag matches the version and has changelog notes
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          [ "$(python -c 'import json; print(json.load(open("package/metadata.json"))["KPlugin"]["Version"])')" = "$version" ] \
+            || { echo "package/metadata.json Version is not $version"; exit 1; }
+          awk -v v="## $version" '$0==v{on=1;next} /^## /{on=0} on' CHANGELOG.md | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' > notes.md
+          [ -s notes.md ] || { echo "CHANGELOG.md has no '## $version' section"; exit 1; }
+      - run: pip install cryptography==50.0.0
+      - run: python -m unittest -v
+      - run: ./build.sh
+      - run: gh release create "$GITHUB_REF_NAME" dist/mibulb-plasmoid.plasmoid --title "Mi Bulb widget $GITHUB_REF_NAME" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
