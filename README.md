@@ -19,11 +19,15 @@ Plasma 6, `python3` with `cryptography`, and `requests` for the QR login only. M
 
 ## Install
 
-    kpackagetool6 -t Plasma/Applet -i package
+Download `mibulb-plasmoid.plasmoid` from the [latest release](../../releases/latest), then:
 
-Then right-click the system tray's arrow → **Configure System Tray…** → **Entries**, and set **Mi Bulb** to *Always shown*. It can also go on a panel or the desktop like any widget. To update after pulling changes:
+    kpackagetool6 -t Plasma/Applet -i mibulb-plasmoid.plasmoid
 
-    kpackagetool6 -t Plasma/Applet -u package
+(or right-click the desktop → **Enter Edit Mode** → **Add Widgets…** → **Get New** → **Install Widget From Local File…**). From a clone of this repo, use `package` instead of the file name.
+
+Then right-click the system tray's arrow → **Configure System Tray…** → **Entries**, and set **Mi Bulb** to *Always shown*. It can also go on a panel or the desktop like any widget. To update, run the same command with `-u` instead of `-i`:
+
+    kpackagetool6 -t Plasma/Applet -u mibulb-plasmoid.plasmoid
 
 then log out and back in (or `systemctl --user restart plasma-plasmashell`) so Plasma loads the new version.
 
