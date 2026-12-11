@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "gokaybalci"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Control a Mi / Yeelight Wi-Fi bulb from the system tray",
+        "Icon": "mibulb",
+        "Id": "com.github.gokaybalci.mibulb",
+        "License": "0BSD",
+        "Name": "Mi Bulb",
+        "Version": "1.0",
+        "Website": "https://github.com/gokaybalci/mibulb"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}
