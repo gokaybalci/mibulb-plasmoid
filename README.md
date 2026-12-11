@@ -11,7 +11,7 @@ A KDE Plasma 6 widget for Xiaomi Mi / Yeelight Wi-Fi bulbs (made for the Mi Smar
 
 Light on the system: nothing runs in the background. Each action starts a small Python helper (`package/contents/code/bulb.py`) that talks to the bulb and exits in about a tenth of a second. The widget reads the bulb every 10 s while the popup is open and once a minute otherwise, for the icon.
 
-Settings, the bulb's IP and token, and presets live in `~/.config/mibulb.json`, readable only by your user.
+Settings, the bulb's IP and token, and presets live in `~/.config/mibulb-plasmoid.json`, readable only by your user.
 
 ## Requirements
 

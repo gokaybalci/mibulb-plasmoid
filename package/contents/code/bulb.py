@@ -1,7 +1,7 @@
 """The widget's link to the bulb: one short run per action, then exit, so nothing stays in memory.
 
 Usage: bulb.py <command> [arg]. Prints the bulb's state (or {"error": ...}) as one JSON object.
-Settings, the bulb's IP and token, and presets live in ~/.config/mibulb.json.
+Settings, the bulb's IP and token, and presets live in ~/.config/mibulb-plasmoid.json.
 """
 import colorsys
 import datetime as dt
@@ -15,7 +15,7 @@ from pathlib import Path
 
 from miio_lite import HELLO, Device, parse_header
 
-CONFIG = Path.home() / ".config" / "mibulb.json"
+CONFIG = Path.home() / ".config" / "mibulb-plasmoid.json"
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"))
 QR_FILE, FOUND_FILE = RUNTIME / "mibulb-qr.png", RUNTIME / "mibulb-found.json"
 DEFAULTS = {"ip": "", "token": "", "presets": [], "sunset_daily": False, "sunset_start": "18:00", "sunset_end": "21:00",
@@ -30,14 +30,11 @@ def load_config():
 
 
 def save_config(cfg):
-    # Re-read first and change only our keys, so other keys in the file are kept.
-    disk = json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
-    disk.update({k: cfg[k] for k in DEFAULTS})
     CONFIG.parent.mkdir(parents=True, exist_ok=True)
-    tmp = CONFIG.with_suffix(".widget.tmp")
+    tmp = CONFIG.with_suffix(".tmp")
     # Private from the start (the token gives full control of the bulb), and swapped in whole.
     with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
-        json.dump(disk, f)
+        json.dump(cfg, f)
     os.replace(tmp, CONFIG)
 
 

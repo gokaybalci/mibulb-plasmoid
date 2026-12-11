@@ -43,9 +43,8 @@ class HelperTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.config = Path(tmp.name) / "mibulb.json"
-        # Keys the widget doesn't use must survive its saves.
-        self.config.write_text(json.dumps({"ip": "192.0.2.1", "token": "ab" * 16, "theme": "light", "presets": []}))
+        self.config = Path(tmp.name) / "mibulb-plasmoid.json"
+        self.config.write_text(json.dumps({"ip": "192.0.2.1", "token": "ab" * 16, "presets": []}))
         for p in (mock.patch.object(bulb, "CONFIG", self.config), mock.patch.object(bulb, "Device", FakeBulb)):
             p.start()
             self.addCleanup(p.stop)
@@ -65,8 +64,7 @@ class HelperTest(unittest.TestCase):
         self.assertEqual([c for c, _ in FakeBulb.sent if c != "get_prop"], ["stop_cf", "set_bright"])
         self.assertFalse(out["fading"])
         bulb.run("delete", "0")
-        saved = json.loads(self.config.read_text())
-        self.assertEqual((saved["presets"], saved["theme"]), ([], "light"))
+        self.assertEqual(json.loads(self.config.read_text())["presets"], [])
 
     def test_setup_checks_token_and_times(self):
         self.assertIn("token", self.run_main("setup", '{"token": "xyz"}')["error"])
