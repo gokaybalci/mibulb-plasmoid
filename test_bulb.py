@@ -44,7 +44,7 @@ class HelperTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.config = Path(tmp.name) / "mibulb.json"
-        # The app's own keys must survive the widget's saves.
+        # Keys the widget doesn't use must survive its saves.
         self.config.write_text(json.dumps({"ip": "192.0.2.1", "token": "ab" * 16, "theme": "light", "presets": []}))
         for p in (mock.patch.object(bulb, "CONFIG", self.config), mock.patch.object(bulb, "Device", FakeBulb)):
             p.start()

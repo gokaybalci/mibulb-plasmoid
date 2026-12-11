@@ -1,8 +1,7 @@
 """The widget's link to the bulb: one short run per action, then exit, so nothing stays in memory.
 
 Usage: bulb.py <command> [arg]. Prints the bulb's state (or {"error": ...}) as one JSON object.
-Shares ~/.config/mibulb.json with the Mi Bulb app (same bulb, presets and sunset settings).
-miio_lite.py and miqr.py are copies of the app's files.
+Settings, the bulb's IP and token, and presets live in ~/.config/mibulb.json.
 """
 import colorsys
 import datetime as dt
@@ -21,7 +20,7 @@ RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"))
 QR_FILE, FOUND_FILE = RUNTIME / "mibulb-qr.png", RUNTIME / "mibulb-found.json"
 DEFAULTS = {"ip": "", "token": "", "presets": [], "sunset_daily": False, "sunset_start": "18:00", "sunset_end": "21:00",
             "sunset_bright": 1, "sunset_ct": 1700, "sunset_off": False}
-# Rough colour of white light per kelvin, only for drawing (same stops as the app).
+# Rough colour of white light per kelvin, only for drawing.
 CT_STOPS = [(1700, (255, 138, 42)), (4000, (255, 241, 220)), (6500, (188, 212, 255))]
 PROPS = ["power", "bright", "ct", "rgb", "color_mode", "hue", "sat", "flowing"]
 
@@ -31,7 +30,7 @@ def load_config():
 
 
 def save_config(cfg):
-    # Re-read first: the app may have saved since we loaded; only our keys change.
+    # Re-read first and change only our keys, so other keys in the file are kept.
     disk = json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
     disk.update({k: cfg[k] for k in DEFAULTS})
     CONFIG.parent.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,6 @@
 # Mi Bulb widget
 
-A KDE Plasma 6 widget for Xiaomi Mi / Yeelight Wi-Fi bulbs (made for the Mi Smart LED Bulb Essential). It sits in the system tray and opens a popup in the style of Plasma's own Brightness & Color. It controls the bulb on your home network by itself, with no app running. It's the widget version of the [Mi Bulb](https://github.com/gokaybalci/mibulb) app.
+A KDE Plasma 6 widget for Xiaomi Mi / Yeelight Wi-Fi bulbs (made for the Mi Smart LED Bulb Essential). It sits in the system tray and opens a popup in the style of Plasma's own Brightness & Color. It controls the bulb on your home network by itself, with no app running.
 
 - On / off switch; middle-click the tray icon to switch the bulb on or off
 - Brightness, white temperature and color sliders, plus **Custom…** color
@@ -11,7 +11,7 @@ A KDE Plasma 6 widget for Xiaomi Mi / Yeelight Wi-Fi bulbs (made for the Mi Smar
 
 Light on the system: nothing runs in the background. Each action starts a small Python helper (`package/contents/code/bulb.py`) that talks to the bulb and exits in about a tenth of a second. The widget reads the bulb every 10 s while the popup is open and once a minute otherwise, for the icon.
 
-Settings, the bulb's IP and token, and presets live in `~/.config/mibulb.json`, readable only by your user. The Mi Bulb app uses the same file, so a bulb set up in either one works in both.
+Settings, the bulb's IP and token, and presets live in `~/.config/mibulb.json`, readable only by your user.
 
 ## Requirements
 
@@ -33,4 +33,4 @@ then log out and back in (or `systemctl --user restart plasma-plasmashell`) so P
 
 ## Credits and license
 
-[0BSD](LICENSE). Exception: `package/contents/code/miqr.py` (Mi account QR login, ported from [Xiaomi-cloud-tokens-extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor) by Piotr Machowski) stays under the MIT License, notice kept in the file. `miio_lite.py` and `miqr.py` are copies of the Mi Bulb app's files.
+[0BSD](LICENSE). Exception: `package/contents/code/miqr.py` (Mi account QR login, ported from [Xiaomi-cloud-tokens-extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor) by Piotr Machowski) stays under the MIT License, notice kept in the file.
